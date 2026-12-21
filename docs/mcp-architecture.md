@@ -389,3 +389,19 @@ Grounding determines which claims are allowed.
 v0.7 will extend the healthcare connector layer, including FHIR-oriented capabilities.
 
 FHIR should be exposed as another tool capability rather than creating another core agent.
+
+---
+
+## Optional External Streamable HTTP MCP Example
+
+Alongside the built-in NPPES, PubMed, and FHIR MCP connectors, developers exploring external read-only Streamable HTTP healthcare MCP servers can run the opt-in standalone example in `examples/external_mcp_health_vietnam.py`.
+
+```bash
+python examples/external_mcp_health_vietnam.py
+```
+
+Key boundaries for external MCP integrations:
+
+- **Opt-in only:** External endpoints are not enabled in the default ADK workflow or CI network tests.
+- **Explicit data boundary:** Remote Streamable HTTP calls send tool arguments over HTTPS to a third-party server. Use synthetic, non-identifying inputs only and never transmit protected health information (PHI/PII).
+- **Evidence & provenance:** Treat external MCP outputs as informational reference material subject to the same grounding and citation discipline as built-in connectors (not medical diagnosis or treatment).
