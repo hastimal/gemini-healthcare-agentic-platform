@@ -83,7 +83,7 @@ def main() -> None:
             "name": "calculate_health_metric",
             "arguments": {
                 "tool": "bmi",
-                "inputs": {"weight_kg": 68, "height_cm": 170},
+                "inputs": {"sex": "male", "age": 35, "heightCm": 170, "weightKg": 68},
                 "lang": "en",
             },
         },
